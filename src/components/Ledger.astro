@@ -1,0 +1,82 @@
+---
+/** One ruled line: a short label, the name with who it is for under it, and a detail on the right */
+export interface LedgerItem {
+  label: string;
+  name: string;
+  audience?: string;
+  detail?: string;
+}
+
+interface Props {
+  items: LedgerItem[];
+}
+
+// The training and certification paths, one step per line.
+const { items } = Astro.props;
+---
+
+<ol class="ledger">
+  {
+    items.map(({ label, name, audience, detail }) => (
+      <li>
+        <span class="eyebrow">{label}</span>
+        <span class="main">
+          <span class="name">{name}</span>
+          {audience && <span class="audience">{audience}</span>}
+        </span>
+        {detail && <span class="detail">{detail}</span>}
+      </li>
+    ))
+  }
+</ol>
+
+<style lang="scss">
+  @use "../styles/variables/breakpoints" as bp;
+
+  // From breakpoint-sm the lines share one grid, so the label column fits the longest label
+  .ledger {
+    border-top: var(--border-width-hairline) solid var(--border-soft);
+
+    @include bp.up(sm) {
+      display: grid;
+      grid-template-columns: minmax(var(--s-100), max-content) minmax(0, 1fr) auto;
+      column-gap: var(--s-16);
+    }
+
+    > li {
+      display: grid;
+      gap: var(--s-8) var(--s-16);
+      padding-block: var(--s-24);
+      border-bottom: var(--border-width-hairline) solid var(--border-soft);
+
+      @include bp.up(sm) {
+        grid-column: 1 / -1;
+        grid-template-columns: subgrid;
+        align-items: baseline;
+      }
+    }
+  }
+
+  .main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-4);
+  }
+
+  .name {
+    color: var(--text-strong);
+    font-size: var(--heading-xs-size);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--heading-xs-line);
+  }
+
+  .audience {
+    color: var(--text-subtle);
+  }
+
+  .detail {
+    color: var(--text-subtle);
+    font-size: var(--paragraph-l-size);
+    line-height: var(--paragraph-l-line);
+  }
+</style>

@@ -1,6 +1,9 @@
 /** Every "Talk to us" button */
 export const CONTACT_FORM_URL = 'https://form.typeform.com/to/Ba6XOU1t';
 
+/** Every "Book your intro call" button: the call that starts a Kickstart */
+export const KICKSTART_CALL_URL = 'https://cal.com/inspector/neuron-ai-kickstart';
+
 /** Every "Become a partner" button */
 export const PARTNER_FORM_URL = 'https://form.typeform.com/to/VFw5Dc7x';
 
@@ -42,9 +45,9 @@ export const MAIN_NAV: (NavLink & { product?: 'premium'; children?: NavLink[] })
     label: 'Solutions',
     href: PAGES.solutions,
     children: [
-      { label: 'The answer you need', href: `${PAGES.solutions}#compare` },
       { label: 'Consultancy & Training', href: `${PAGES.solutions}#consultancy` },
       { label: 'Certifications', href: `${PAGES.solutions}#certification` },
+      { label: 'Compare the plans', href: `${PAGES.solutions}#compare` },
     ],
   },
   { label: 'Neuron IQ Premium', href: PAGES.premium, product: 'premium' },

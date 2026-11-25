@@ -12,8 +12,9 @@ import Faq from '../components/Faq.astro';
 import ContactCta from '../components/ContactCta.astro';
 import SocialLinks from '../components/SocialLinks.astro';
 import LinkedText, { type TextWithLinks } from '../components/LinkedText.astro';
-import { CONTACT_FORM_URL, NEURON_AI_LINKS, NEURON_IQ_LINKS, PAGES } from '../consts/links';
-import { NEURON_IQ, NEURON_IQ_PREMIUM } from '../consts/offer';
+import Ledger, { type LedgerItem } from '../components/Ledger.astro';
+import { CONTACT_FORM_URL, KICKSTART_CALL_URL, NEURON_AI_LINKS, NEURON_IQ_LINKS, PAGES } from '../consts/links';
+import { CERTIFICATIONS, KICKSTART, NEURON_IQ, NEURON_IQ_PREMIUM, TRAINING } from '../consts/offer';
 import { FAQ } from '../consts/faq';
 import { capitalize, formatList, numberWord } from '../utils/format';
 
@@ -37,11 +38,11 @@ const solutions: (LinkCard & { question: string; answer: TextWithLinks })[] = [
   {
     name: 'Neuron IQ',
     accent: 'brand',
-    question: '“Who answers my issues and support the team?”',
+    question: '“Who supports and trains my team?”',
     answer: [
-      'The tier includes access to advanced tools like ',
+      'The team that created Neuron: a direct channel, priority fixes and consulting hours, with ',
       { text: 'IQ-Stream', href: NEURON_IQ_LINKS.stream },
-      ', reserved conditions for custom extensions development, and priority fixes and support from the team that created Neuron.',
+      ' to stream your agents’ answers live. Training and certification come from the same people.',
     ],
     link: { label: 'Explore Neuron IQ', href: '#neuron-iq' },
   },
@@ -49,8 +50,8 @@ const solutions: (LinkCard & { question: string; answer: TextWithLinks })[] = [
     name: 'Neuron IQ Premium',
     accent: 'brand',
     product: 'premium',
-    question: '“Who guarantees my infrastructure going to production?”',
-    answer: 'The ready-to-use platform to run, monitor and improve your agents.',
+    question: '“Where do I run and watch my agents in production?”',
+    answer: 'The ready-to-use platform to run, monitor and improve your agents, with the same team behind it.',
     link: { label: 'Explore Neuron IQ Premium', href: PAGES.premium },
   },
 ];
@@ -63,7 +64,7 @@ const questions = [
   },
   {
     question: '“A new version is out. Who guides me?”',
-    answer: 'Fast, safe and certified upgrades, with tools that give you an edge.',
+    answer: 'Fast, safe upgrades, with help from the people who release them.',
     product: { name: 'Neuron IQ', href: '#neuron-iq' },
   },
   {
@@ -81,18 +82,6 @@ const comparison = {
     { label: 'What you gain', gain: true },
   ],
   rows: [
-    {
-      label: 'The agent stream continue to breaks',
-      cells: [
-        'The user stares at a spinner. If it takes too long, the request fails.',
-        [
-          'With ',
-          { text: 'IQ-Stream', href: NEURON_IQ_LINKS.stream },
-          ', the answer reaches the browser as it is written, and the user can reconnect without losing it.',
-        ],
-        'Richer features, users not blocked',
-      ],
-    },
     {
       label: 'A bug blocks you',
       cells: [
@@ -113,22 +102,41 @@ const comparison = {
       label: 'An important architecture decision',
       cells: [
         'You decide alone. If it was wrong, you find out in production.',
-        'You talk it through with the people who know Neuron best, and you can request custom extensions development.',
+        'You talk it through with the people who know Neuron best, and you can request custom extensions at reserved conditions.',
         'You avoid rewriting later',
+      ],
+    },
+    {
+      label: 'The agent takes a while to answer',
+      cells: [
+        'The user stares at a spinner. If it takes too long, the request fails.',
+        [
+          'With ',
+          { text: 'IQ-Stream', href: NEURON_IQ_LINKS.stream },
+          ', the answer reaches the browser as it is written, and the user can reconnect without losing it.',
+        ],
+        'Richer features, users not blocked',
       ],
     },
   ],
 };
 
 const included = [
+  'A direct, dedicated channel with the team that created Neuron',
+  'Priority fixes for your bugs',
+  `${NEURON_IQ.consultingHours} hours of specialist consulting from the creators of Neuron`,
   [
     { text: 'IQ-Stream', href: NEURON_IQ_LINKS.stream },
     ', a hyper-efficient relay to stream LLM tokens from application backends to browsers in real-time.',
   ],
-  'Custom extensions development',
-  'Priority fixes for your bugs',
-  'A direct, dedicated channel with the team that created Neuron',
-  `${NEURON_IQ.consultingHours} hours of specialist consulting from the creators of Neuron`,
+  'Custom extensions development at reserved conditions',
+];
+
+// The whole path, from the first live session to the certifications
+const learning: LedgerItem[] = [
+  { label: 'Start', ...KICKSTART },
+  ...TRAINING.map((level, index) => ({ label: `Level ${index + 1}`, ...level })),
+  ...CERTIFICATIONS.map((level) => ({ label: 'Certification', ...level })),
 ];
 
 const pages: (LinkCard & { text: string })[] = [
@@ -155,15 +163,15 @@ const pages: (LinkCard & { text: string })[] = [
 ---
 
 <BaseLayout
-  title="Neuron IQ: priority support and a production platform for Neuron AI"
-  description="Priority support from the team that created Neuron AI, and a platform to run, watch and improve your AI agents in production."
+  title="Neuron IQ: support, consultancy, training and tools for Neuron AI"
+  description="Support, consultancy, training and certifications from the team that created Neuron AI, plus the tools to take your agents to production."
 >
   <PageHero
     title="Build with Neuron. Go to production with the team that created it."
-    lead="Neuron AI is open source. When your agents start working for your customers, Neuron IQ and Neuron IQ Premium give you the people and the platform to stand behind them."
+    lead="Neuron IQ is the Neuron distribution that includes support, consultancy, training and certifications from the team that created it, plus the tools to take your agents to production."
   >
     <Button href={CONTACT_FORM_URL} size="xl">Talk to us</Button>
-    <Button href={PAGES.solutions} variant="outline" size="xl">Compare the plans</Button>
+    <Button href={`${PAGES.solutions}#compare`} variant="outline" size="xl">Compare the plans</Button>
     <SocialLinks slot="below-buttons" />
   </PageHero>
 
@@ -192,7 +200,7 @@ const pages: (LinkCard & { text: string })[] = [
   <Section
     tone="dark"
     title="Building the agent is just the start. The real questions come later."
-    lead="When an agent works for your customers, every interruption matters. The free framework gives you the engine, but someone has to answer these questions."
+    lead="When an agent works for your customers, every interruption matters. The open source framework gives you the engine, but someone has to answer these questions."
   >
     <ul class="qa-list">
       {
@@ -214,7 +222,7 @@ const pages: (LinkCard & { text: string })[] = [
     id="neuron-iq"
     tone="band"
     title="From Neuron Framework to Neuron IQ"
-    lead="A framework you can plan on, with advanced extensions and direct access to the team that created it."
+    lead="A framework you can plan on, with direct access to the team that created it and the tools to go to production."
   >
     <Table {...comparison} />
     <div class="included">
@@ -230,6 +238,17 @@ const pages: (LinkCard & { text: string })[] = [
         <Button href={CONTACT_FORM_URL} size="xl">Talk to us</Button>
       </Card>
     </div>
+  </Section>
+
+  <Section
+    id="training"
+    tone="dark"
+    title="Learn Neuron from the people who built it"
+    lead="Start with a live session for your developers, then grow your team’s skills with training and certifications from the team that created Neuron."
+  >
+    <Ledger items={learning} />
+    <Button slot="cta" href={KICKSTART_CALL_URL} size="xl">Book your intro call</Button>
+    <Button slot="cta" href={`${PAGES.solutions}#training`} variant="outline" size="xl">Training and certification</Button>
   </Section>
 
   <Section title="Explore in detail">
@@ -251,10 +270,10 @@ const pages: (LinkCard & { text: string })[] = [
   <Faq
     items={[
       FAQ.free,
+      FAQ.distribution,
       FAQ.whyPay,
       FAQ.securityPatches,
       FAQ.versions,
-      FAQ.stopPaying,
       FAQ.data,
       FAQ.compliance,
       FAQ.availability,

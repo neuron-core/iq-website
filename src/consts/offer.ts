@@ -29,18 +29,41 @@ export const CONSOLE_FEATURES = [
 
 export const CONSULTING_ROLES = ['Certified Senior Software Engineer', 'Certified Software Architect'];
 
-/** One level of the training or certification path, first level first */
+/** One step of the training or certification path. Training and certification are sold apart from the plans. */
 export interface Level {
   name: string;
+  /** How long it lasts and how it runs */
   detail?: string;
+  /** Who it is for */
+  audience?: string;
 }
 
+/** The live session teams start from, booked with an intro call, before the training levels */
+export const KICKSTART: Level = {
+  name: 'Kickstart',
+  detail: 'About 60 minutes, live',
+  audience: 'For teams with a real project to start on Neuron',
+};
+
+/** First level first */
 export const TRAINING: Level[] = [
-  { name: 'Kick Off with Neuron AI', detail: '8 hours in two sessions' },
-  { name: 'Expert on Neuron AI', detail: '2 days, with samples and classroom' },
+  {
+    name: 'Kick Off with Neuron AI',
+    detail: '8 hours in two sessions',
+    audience: 'For the developers building your first agents',
+  },
+  {
+    name: 'Expert on Neuron AI',
+    detail: '2 days, with samples and classroom',
+    audience: 'For the people who design the architecture',
+  },
 ];
 
+/** First level first */
 export const CERTIFICATIONS: Level[] = [
-  { name: 'Use Neuron AI Certification' },
-  { name: 'Architectural Projects with Neuron Certification' },
+  { name: 'Use Neuron AI Certification', audience: 'For developers who build agents with Neuron' },
+  {
+    name: 'Architectural Projects with Neuron Certification',
+    audience: 'For architects and tech leads who design agentic applications',
+  },
 ];

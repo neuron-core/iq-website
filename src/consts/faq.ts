@@ -12,9 +12,13 @@ export const FAQ = {
     question: 'Is Neuron still open source?',
     answer: `Yes. The framework is open source under the ${FRAMEWORK.license} license.`,
   },
+  distribution: {
+    question: 'What does “the Neuron distribution” mean?',
+    answer: 'The same open source framework everyone uses, with no separate codebase, plus the team that created it: support, consultancy, training and certifications, and the tools to take your agents to production.',
+  },
   whyPay: {
     question: 'What are the advantages of Neuron IQ if the framework is open source?',
-    answer: 'You pay for getting advanced extensions, direct support from the team that created Neuron, priority on your bugs, and help when you upgrade or make important decisions.',
+    answer: 'You work directly with the team that created Neuron: a dedicated channel, priority on your bugs, and consultancy when you upgrade or make important decisions. You also get IQ-Stream, and custom extensions development at reserved conditions. Training and certification for your team are available separately.',
   },
   securityPatches: {
     question: 'Do I need Neuron IQ to get security patches?',
@@ -23,10 +27,6 @@ export const FAQ = {
   versions: {
     question: 'Which versions are supported?',
     answer: `Neuron IQ and Neuron IQ Premium work with Neuron v${FRAMEWORK.version}. If you are on v${FRAMEWORK.previousVersion}, we help you move.`,
-  },
-  stopPaying: {
-    question: 'What happens if I stop paying for Neuron IQ?',
-    answer: 'You keep the version of the code you have, but it stops receiving updates.',
   },
   data: {
     question: 'Where is my data?',

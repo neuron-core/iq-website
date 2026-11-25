@@ -135,7 +135,7 @@ const title = 'Neuron IQ Premium: know what your agents do in production, and wh
     lead="The ready-to-use platform to run, monitor and improve your agents."
   >
     <Button href={CONTACT_FORM_URL} size="xl">Talk to us</Button>
-    <Button href={PAGES.solutions} variant="outline" size="xl">Compare the plans</Button>
+    <Button href={`${PAGES.solutions}#compare`} variant="outline" size="xl">Compare the plans</Button>
     <ControlTower slot="visual" />
   </PageHero>
 
@@ -185,8 +185,8 @@ const title = 'Neuron IQ Premium: know what your agents do in production, and wh
       }
     </ul>
     <p class="premium-line">
-      Control, clear numbers, less infrastructure to pay for and maintain. Plus, your support is backed by the team that
-      created Neuron.
+      Control, clear numbers, less infrastructure to pay for and maintain. Behind the console, the same team that created
+      Neuron.
     </p>
   </Section>
 
@@ -211,7 +211,11 @@ const title = 'Neuron IQ Premium: know what your agents do in production, and wh
       }
     </CardGrid>
     <p class="offer-line">
-      Annual subscription, as {formatList(deployments, 'or')}. Includes {flyPackage(NEURON_IQ_PREMIUM.consultingHours)}.
+      <span>
+        Annual subscription, as {formatList(deployments, 'or')}. Includes
+        <a href={`${PAGES.solutions}#consultancy`}>{flyPackage(NEURON_IQ_PREMIUM.consultingHours)}</a>:
+        {NEURON_IQ_PREMIUM.consultingHours} hours of consulting with the team that created Neuron.
+      </span>
     </p>
     <div class="cta-strip">
       <p class="cta-strip-text">Your data, where you decide.</p>
@@ -361,6 +365,10 @@ const title = 'Neuron IQ Premium: know what your agents do in production, and wh
     gap: var(--s-12);
     margin-top: var(--s-24);
     color: var(--text-subtle);
+
+    a {
+      color: var(--text-brand);
+    }
 
     &::before {
       content: "";

@@ -10,17 +10,20 @@ import MoreLink from '../components/MoreLink.astro';
 import Button from '../components/Button.astro';
 import BulletList from '../components/BulletList.astro';
 import ContactCta from '../components/ContactCta.astro';
-import { CONTACT_FORM_URL, NEURON_IQ_LINKS, PAGES } from '../consts/links';
+import Ledger from '../components/Ledger.astro';
+import { CONTACT_FORM_URL, KICKSTART_CALL_URL, NEURON_IQ_LINKS, PAGES } from '../consts/links';
 import { FRAMEWORK } from '../consts/framework';
 import {
   CERTIFICATIONS,
   CONSOLE_FEATURES,
   CONSULTING_ROLES,
   FLY_PACKAGES,
+  KICKSTART,
   NEURON_IQ,
   NEURON_IQ_PREMIUM,
   TRAINING,
   flyPackage,
+  type Level,
 } from '../consts/offer';
 import { formatList } from '../utils/format';
 
@@ -29,6 +32,7 @@ const hours = (count: number) => `${count} hours`;
 const yes: Cell = { yes: true };
 const no: Cell = { yes: false };
 const priority: Cell = { yes: true, badge: 'Priority' };
+const reserved: Cell = { yes: true, badge: 'Reserved conditions' };
 
 const plans = {
   columns: [
@@ -47,7 +51,7 @@ const plans = {
       cells: [no, hours(NEURON_IQ.consultingHours), hours(NEURON_IQ_PREMIUM.consultingHours)],
     },
     { label: [{ text: 'IQ-Stream', href: NEURON_IQ_LINKS.stream }], cells: [no, yes, yes] },
-    { label: 'Custom extensions development', cells: [no, yes, no] },
+    { label: 'Custom extensions development', cells: [no, reserved, reserved] },
     { label: `Console: ${CONSOLE_FEATURES.map((feature) => feature.short).join(', ')}`, cells: [no, no, yes] },
     { label: `Choice between ${formatList(NEURON_IQ_PREMIUM.deployments)}`, cells: [no, no, yes] },
   ],
@@ -56,57 +60,40 @@ const plans = {
 
 const roles = CONSULTING_ROLES.map((text) => ({ text, detail: 'From our team of professionals' }));
 
-// Training and certification: a section each, with the problem it solves and its two levels
+const levels = (path: Level[]) => path.map((level, index) => ({ label: `Level ${index + 1}`, ...level }));
+
+// Training and certification: a section each, with the problem it solves, its steps and its next step. They come before the plans, sold apart from them.
 const paths = [
   {
     id: 'training',
     title: 'Training',
+    tone: 'band' as const,
     lead: 'Agents are new ground for most PHP teams, and learning them by trial and error means mistakes that show up in production. Get your team building with Neuron the right way, taught by the people who created it.',
-    levels: TRAINING,
+    steps: [{ label: 'Start', ...KICKSTART }, ...levels(TRAINING)],
+    cta: { label: 'Book your intro call', href: KICKSTART_CALL_URL },
   },
   {
     id: 'certification',
     title: 'Certification',
-    tone: 'band' as const,
     lead: 'Knowing Neuron is hard to prove, to a client, an employer or your own team. A certification from the team that created Neuron makes it official, from using the framework to designing architectures with it.',
-    levels: CERTIFICATIONS,
+    steps: levels(CERTIFICATIONS),
+    cta: { label: 'Talk to us', href: CONTACT_FORM_URL },
   },
 ];
 
 ---
 
 <BaseLayout
-  title="Neuron IQ solutions: plans, consultancy, support, training and certification"
-  description="Work directly with the team that created Neuron: the Neuron IQ plans compared, Fly with Neuron support packages, training and certification."
+  title="Neuron IQ solutions: support, consultancy, training, certification and plans"
+  description="Work directly with the team that created Neuron: Fly with Neuron support packages, training, certification and the Neuron IQ plans compared."
 >
   <PageHero
     title="Our solutions"
-    lead="From the creators of Neuron, everything you need to work with the first agentic framework of the PHP ecosystem."
+    lead="Support, consultancy, training and certification from the team that created Neuron, and the Neuron IQ plans compared side by side."
   >
     <Button href={CONTACT_FORM_URL} size="xl">Talk to us</Button>
     <Button href="#compare" variant="outline" size="xl">Compare the plans</Button>
   </PageHero>
-
-  <Section id="compare" tone="band" title="The answer to every need">
-    <Table matrix {...plans} />
-    <CardGrid columns={2} class="offers">
-      <Card as="article" accent="brand" gap="l">
-        <h3 class="title-s">Neuron IQ</h3>
-        <p class="text-body">Annual subscription includes our <a href={NEURON_IQ_LINKS.stream} target="_blank">IQ-Stream</a> server for agent streaming replay, custom extensions development, and a basic support plan.</p>
-        <p class="includes"><a href="#consultancy">Includes {flyPackage(NEURON_IQ.consultingHours)}.</a></p>
-        <MoreLink href={NEURON_IQ_LINKS.stream} class="card-link">IQ-Stream server</MoreLink>
-      </Card>
-      <Card as="article" accent="brand" product="premium" gap="l">
-        <div class="title-row">
-          <h3 class="title-s">Neuron IQ Premium</h3>
-          <Badge>Coming soon</Badge>
-        </div>
-        <p class="text-body">Annual subscription, as {formatList(NEURON_IQ_PREMIUM.deployments, 'or')}.</p>
-        <p class="includes"><a href="#consultancy">Includes {flyPackage(NEURON_IQ_PREMIUM.consultingHours)}.</a></p>
-        <MoreLink href={PAGES.premium} class="card-link">Explore Neuron IQ Premium</MoreLink>
-      </Card>
-    </CardGrid>
-  </Section>
 
   <Section
     id="consultancy"
@@ -138,20 +125,41 @@ const paths = [
   </Section>
 
   {
-    paths.map(({ id, title, tone, lead, levels }) => (
+    paths.map(({ id, title, tone, lead, steps, cta }) => (
       <Section id={id} tone={tone} title={title} lead={lead}>
-        <ol class="ledger">
-          {levels.map(({ name, detail }, index) => (
-            <li>
-              <span class="eyebrow ledger-level">Level {index + 1}</span>
-              <span class="ledger-name">{name}</span>
-              {detail && <span class="ledger-detail">{detail}</span>}
-            </li>
-          ))}
-        </ol>
+        <Ledger items={steps} />
+        <Button slot="cta" href={cta.href} size="xl">
+          {cta.label}
+        </Button>
       </Section>
     ))
   }
+
+  <Section
+    id="compare"
+    tone="band"
+    title="The Neuron IQ plans"
+    lead="Neuron IQ and Neuron IQ Premium bring support and consulting hours together with the tools to take your agents to production. Training and certification are booked separately."
+  >
+    <Table matrix {...plans} />
+    <CardGrid columns={2} class="offers">
+      <Card as="article" accent="brand" gap="l">
+        <h3 class="title-s">Neuron IQ</h3>
+        <p class="text-body">Annual subscription. A direct, dedicated channel with the team that created Neuron and priority fixes for your bugs, plus <a href={NEURON_IQ_LINKS.stream} target="_blank">IQ-Stream</a> to stream and replay your agents’ answers, and custom extensions development at reserved conditions.</p>
+        <p class="includes"><a href="#consultancy">Includes {flyPackage(NEURON_IQ.consultingHours)}: {hours(NEURON_IQ.consultingHours)} of consulting.</a></p>
+        <MoreLink href={`${PAGES.home}#neuron-iq`} class="card-link">Explore Neuron IQ</MoreLink>
+      </Card>
+      <Card as="article" accent="brand" product="premium" gap="l">
+        <div class="title-row">
+          <h3 class="title-s">Neuron IQ Premium</h3>
+          <Badge>Coming soon</Badge>
+        </div>
+        <p class="text-body">Annual subscription, as {formatList(NEURON_IQ_PREMIUM.deployments, 'or')}.</p>
+        <p class="includes"><a href="#consultancy">Includes {flyPackage(NEURON_IQ_PREMIUM.consultingHours)}: {hours(NEURON_IQ_PREMIUM.consultingHours)} of consulting.</a></p>
+        <MoreLink href={PAGES.premium} class="card-link">Explore Neuron IQ Premium</MoreLink>
+      </Card>
+    </CardGrid>
+  </Section>
 
   <ContactCta />
 </BaseLayout>
@@ -242,35 +250,5 @@ const paths = [
     font-size: var(--heading-m-size);
     font-weight: var(--font-weight-medium);
     line-height: var(--heading-m-line);
-  }
-
-  // Training and certification: each level, its name and its detail on one ruled line
-  .ledger {
-    border-top: var(--border-width-hairline) solid var(--border-soft);
-
-    > li {
-      display: grid;
-      gap: var(--s-8) var(--s-16);
-      padding-block: var(--s-24);
-      border-bottom: var(--border-width-hairline) solid var(--border-soft);
-
-      @include bp.up(sm) {
-        grid-template-columns: var(--s-100) minmax(0, 1fr) auto;
-        align-items: baseline;
-      }
-    }
-  }
-
-  .ledger-name {
-    color: var(--text-strong);
-    font-size: var(--heading-xs-size);
-    font-weight: var(--font-weight-medium);
-    line-height: var(--heading-xs-line);
-  }
-
-  .ledger-detail {
-    color: var(--text-subtle);
-    font-size: var(--paragraph-l-size);
-    line-height: var(--paragraph-l-line);
   }
 </style>
