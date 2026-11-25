@@ -12,10 +12,6 @@ export const FAQ = {
     question: 'Is Neuron still open source?',
     answer: `Yes. The framework is open source under the ${FRAMEWORK.license} license.`,
   },
-  distribution: {
-    question: 'What does “the Neuron distribution” mean?',
-    answer: 'The same open source framework everyone uses, with no separate codebase, plus the team that created it: support, consultancy, training and certifications, and the tools to take your agents to production.',
-  },
   whyPay: {
     question: 'What are the advantages of Neuron IQ if the framework is open source?',
     answer: 'You work directly with the team that created Neuron: a dedicated channel, priority on your bugs, and consultancy when you upgrade or make important decisions. You also get IQ-Stream, and custom extensions development at reserved conditions. Training and certification for your team are available separately.',

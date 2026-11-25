@@ -15,7 +15,7 @@ const names = (levels: { name: string }[]) => formatList(levels.map((level) => l
 
 const body = `# Neuron IQ
 
-> Neuron IQ is the Neuron distribution that includes support, consultancy, training and certifications from the team that created Neuron AI, plus the tools to take your agents to production.
+> Neuron IQ offers consultancy, training and certifications for the Neuron AI framework, from the team that created it.
 
 Neuron AI is the first agentic framework of the PHP ecosystem, open source under the ${FRAMEWORK.license} license. Neuron IQ and Neuron IQ Premium come from the team that created it, and work with Neuron v${FRAMEWORK.version}.
 
