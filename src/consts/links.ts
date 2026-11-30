@@ -17,7 +17,7 @@ export const NEURON_AI_LINKS = {
 
 /** Neuron IQ packages with a website of their own */
 export const NEURON_IQ_LINKS = {
-  stream: 'https://stream.neuron-iq.dev/',
+  stream: 'https://iq-stream.dev/',
 };
 
 /** Neuron AI's social media pages */
