@@ -34,11 +34,12 @@ export const PAGES = {
   partners: '/partners/',
 };
 
-type NavLink = { label: string; href: string };
+type NavLink = { label: string; href: string; external?: boolean };
 
 /**
  * Header and footer navigation. `product` gives an item its product's color in the header.
  * `children` become a dropdown in the header (and indented links in the phone menu); the footer ignores them.
+ * `external` opens a child in a new tab.
  */
 export const MAIN_NAV: (NavLink & { product?: 'premium'; children?: NavLink[] })[] = [
   {
@@ -48,6 +49,8 @@ export const MAIN_NAV: (NavLink & { product?: 'premium'; children?: NavLink[] })
       { label: 'Consultancy & Training', href: `${PAGES.solutions}#consultancy` },
       { label: 'Certifications', href: `${PAGES.solutions}#certification` },
       { label: 'Compare the plans', href: `${PAGES.solutions}#compare` },
+      { label: 'IQ-Stream', href: NEURON_IQ_LINKS.stream, external: true },
+      { label: 'IQ-Platform', href: PAGES.premium },
     ],
   },
   { label: 'Neuron IQ Premium', href: PAGES.premium, product: 'premium' },

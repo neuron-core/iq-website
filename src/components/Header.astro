@@ -23,7 +23,7 @@ const { pathname } = Astro.url;
                 <ul class="sub">
                   {children.map((child) => (
                     <li>
-                      <a class="sub-link" href={child.href}>
+                      <a class="sub-link" href={child.href} target={child.external ? '_blank' : undefined}>
                         {child.label}
                       </a>
                     </li>
@@ -51,7 +51,7 @@ const { pathname } = Astro.url;
                     <ul>
                       {children.map((child) => (
                         <li>
-                          <a class="menu-sublink" href={child.href}>
+                          <a class="menu-sublink" href={child.href} target={child.external ? '_blank' : undefined}>
                             {child.label}
                           </a>
                         </li>
