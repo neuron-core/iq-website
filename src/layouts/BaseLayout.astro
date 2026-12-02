@@ -40,6 +40,13 @@ const imageUrl = new URL(SOCIAL_IMAGE.path, Astro.site);
     <meta property="og:image:height" content={String(SOCIAL_IMAGE.height)} />
     <meta property="og:image:alt" content={SOCIAL_IMAGE.alt} />
     <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Privacy-friendly analytics by Plausible -->
+    <script async src="https://plausible-production-2301b020.up.railway.app/js/pa-iA_KVzSuegTsZERu0JJhG.js"></script>
+    <script is:inline>
+      window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+      plausible.init()
+    </script>
   </head>
   <body>
     <div class="site">
