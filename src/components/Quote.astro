@@ -1,0 +1,29 @@
+---
+interface Props {
+  class?: string;
+}
+
+// A pull quote under a strong green rule. The slot takes the quote, with its quotation marks.
+const { class: className } = Astro.props;
+---
+
+<blockquote class:list={['quote', className]}><p><slot /></p></blockquote>
+
+<style lang="scss">
+  @use "../styles/variables/breakpoints" as bp;
+
+  .quote {
+    max-width: var(--measure-m);
+    padding-top: var(--s-24);
+    border-top: var(--border-width-strong) solid var(--iq-green);
+    color: var(--text-strong);
+    font-size: var(--heading-s-size);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--heading-s-line);
+
+    @include bp.up(sm) {
+      font-size: var(--heading-m-size);
+      line-height: var(--heading-m-line);
+    }
+  }
+</style>

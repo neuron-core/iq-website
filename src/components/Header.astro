@@ -2,8 +2,9 @@
 import Container from './Container.astro';
 import Logo from './Logo.astro';
 import Button from './Button.astro';
+import Badge from './Badge.astro';
 import { CONTACT_FORM_URL, MAIN_NAV } from '../consts/links';
-import { ariaCurrent } from '../utils/links';
+import { ariaCurrent, linkTarget } from '../utils/links';
 
 const { pathname } = Astro.url;
 ---
@@ -14,17 +15,18 @@ const { pathname } = Astro.url;
     <nav class="nav" aria-label="Main">
       <ul class="nav-list">
         {
-          MAIN_NAV.map(({ label, href, product, children }) => (
+          MAIN_NAV.map(({ label, href, children }) => (
             <li class:list={{ 'has-sub': children }}>
-              <a class="nav-link" href={href} aria-current={ariaCurrent(href, pathname)} data-product={product}>
+              <a class="nav-link" href={href} aria-current={ariaCurrent(href, pathname)}>
                 {label}
               </a>
               {children && (
                 <ul class="sub">
                   {children.map((child) => (
                     <li>
-                      <a class="sub-link" href={child.href} target={child.external ? '_blank' : undefined}>
+                      <a class="sub-link" href={child.href} {...linkTarget(child.href)}>
                         {child.label}
+                        {child.badge && <Badge>{child.badge}</Badge>}
                       </a>
                     </li>
                   ))}
@@ -42,17 +44,18 @@ const { pathname } = Astro.url;
         <nav class="panel" aria-label="Main, mobile">
           <ul>
             {
-              MAIN_NAV.map(({ label, href, product, children }) => (
+              MAIN_NAV.map(({ label, href, children }) => (
                 <li>
-                  <a class="menu-link" href={href} aria-current={ariaCurrent(href, pathname)} data-product={product}>
+                  <a class="menu-link" href={href} aria-current={ariaCurrent(href, pathname)}>
                     {label}
                   </a>
                   {children && (
                     <ul>
                       {children.map((child) => (
                         <li>
-                          <a class="menu-sublink" href={child.href} target={child.external ? '_blank' : undefined}>
+                          <a class="menu-sublink" href={child.href} {...linkTarget(child.href)}>
                             {child.label}
+                            {child.badge && <Badge>{child.badge}</Badge>}
                           </a>
                         </li>
                       ))}
@@ -146,22 +149,6 @@ const { pathname } = Astro.url;
       text-decoration-thickness: var(--border-width-strong);
       text-underline-offset: var(--s-8);
     }
-
-    // Neuron IQ Premium stands out in its blue, on every page
-    &[data-product] {
-      color: var(--text-brand);
-      text-decoration-color: var(--brand);
-      text-decoration-thickness: var(--border-width-hairline);
-      text-underline-offset: var(--s-8);
-
-      &:hover {
-        text-decoration-line: underline;
-      }
-
-      &[aria-current="page"] {
-        text-decoration-thickness: var(--border-width-strong);
-      }
-    }
   }
 
   // Desktop dropdown: opens on hover, and on keyboard focus (not after a mouse click,
@@ -221,8 +208,11 @@ const { pathname } = Astro.url;
     transition: opacity var(--duration-fast) var(--easing-standard);
   }
 
+  // A label such as "Coming soon" sits beside the link's name
   .sub-link {
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: var(--s-8);
     padding: var(--s-8) var(--s-16);
     color: var(--text-primary);
     font-size: var(--body-m-size);
@@ -298,8 +288,7 @@ const { pathname } = Astro.url;
     line-height: var(--heading-xs-line);
     text-decoration: none;
 
-    &[aria-current="page"],
-    &[data-product] {
+    &[aria-current="page"] {
       color: var(--text-brand);
     }
   }
@@ -307,6 +296,7 @@ const { pathname } = Astro.url;
   .menu-sublink {
     display: flex;
     align-items: center;
+    gap: var(--s-8);
     min-height: var(--touch-target-min);
     padding-left: var(--s-16);
     border-bottom: var(--border-width-hairline) solid var(--border-soft);

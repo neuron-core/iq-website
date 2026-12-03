@@ -2,33 +2,34 @@
 // Built from src/consts, so its facts match the pages.
 
 import type { APIRoute } from 'astro';
-import { CONTACT_FORM_URL, KICKSTART_CALL_URL, NEURON_AI_LINKS, NEURON_IQ_LINKS, PAGES, PARTNER_FORM_URL } from '../consts/links';
+import { CONTACT_FORM_URL, KICKSTART_CALL_URL, NEURON_AI_LINKS, PAGES, PARTNER_FORM_URL, PRODUCTS } from '../consts/links';
 import { FRAMEWORK } from '../consts/framework';
-import { CERTIFICATIONS, CONSOLE_FEATURES, FLY_PACKAGES, KICKSTART, NEURON_IQ, NEURON_IQ_PREMIUM, TRAINING, flyPackage } from '../consts/offer';
+import { CERTIFICATIONS, FLY_PACKAGES, KICKSTART, SUPPORT, TRAINING, flyPackage } from '../consts/offer';
 import { PARTNER_TIERS } from '../consts/partners';
 import { formatList } from '../utils/format';
 
-const consoleFeatures = formatList(CONSOLE_FEATURES.map((feature) => feature.name.toLowerCase()));
 const tierNames = formatList(PARTNER_TIERS.map((tier) => tier.name));
-const deployments = formatList(NEURON_IQ_PREMIUM.deployments, 'or');
 const names = (levels: { name: string }[]) => formatList(levels.map((level) => level.name));
+const products = formatList(Object.values(PRODUCTS).map(({ name, href, badge }) => `[${name}](${href})${badge ? ` (${badge.toLowerCase()})` : ''}`));
 
 const body = `# Neuron IQ
 
-> Neuron IQ offers consultancy, training and certifications for the Neuron AI framework, from the team that created it.
+> Neuron IQ is support, consultancy and training from the team behind Neuron AI, the first agentic framework of the PHP ecosystem.
 
-Neuron AI is the first agentic framework of the PHP ecosystem, open source under the ${FRAMEWORK.license} license. Neuron IQ and Neuron IQ Premium come from the team that created it, and work with Neuron v${FRAMEWORK.version}.
+Neuron AI is open source under the ${FRAMEWORK.license} license. Neuron IQ adds the team that created it, and works with Neuron v${FRAMEWORK.version}.
 
-- Neuron IQ: direct access to the team that created Neuron. It includes a direct, dedicated channel with the team, priority fixes for your bugs, [IQ-Stream](${NEURON_IQ_LINKS.stream}), and custom extensions development at reserved conditions. Annual subscription. Includes ${flyPackage(NEURON_IQ.consultingHours)}.
-- Neuron IQ Premium (coming soon): the ready-to-use platform to run, monitor and improve your agents: ${consoleFeatures}. Annual subscription, as ${deployments}. Includes ${flyPackage(NEURON_IQ_PREMIUM.consultingHours)}.
-- Fly with Neuron: specialist and advanced consulting packages from the people who created Neuron, of ${formatList(FLY_PACKAGES.map(String))} hours.
-- Training and certification, sold separately from the plans: the ${KICKSTART.name}, a live session booked with an intro call, then the training levels ${names(TRAINING)}, and the certifications ${names(CERTIFICATIONS)}.
+- Support: an annual subscription. A direct, dedicated channel with the team that created Neuron, priority fixes for your bugs, priority security patches and bug fixes on v${FRAMEWORK.version}, help to move from v${FRAMEWORK.previousVersion} to v${FRAMEWORK.version}, ${SUPPORT.consultingHours} hours of specialist consulting (${flyPackage(SUPPORT.consultingHours)}) and custom extensions at reserved conditions.
+- Consultancy: Fly with Neuron packages of specialist and advanced consulting, of ${formatList(FLY_PACKAGES.map(String))} hours; consulting days for longer projects; custom extensions and modules on request.
+- Training: the ${KICKSTART.name}, a live session booked with an intro call, then the training levels ${names(TRAINING)}.
+- Certification: ${names(CERTIFICATIONS)}.
+
+${products} are standalone products, each with its own site. They are not part of Neuron IQ.
 
 ## Pages
 
-- [Neuron IQ](${PAGES.home}): how the framework, Neuron IQ and Neuron IQ Premium fit together, what Neuron IQ includes, training and certification, and the FAQ
-- [Neuron IQ Premium](${PAGES.premium}): the console, before and after, and how to run it: ${deployments}
-- [Solutions](${PAGES.solutions}): consultancy and support, training and certification, and the plans compared
+- [Neuron IQ](${PAGES.home}): the three ways we work with your team, the training path, the products and the FAQ
+- [Services](${PAGES.services}): support, consultancy, training and certification
+- [About us](${PAGES.about}): the team that created Neuron AI, where it comes from and the milestones from v1 to v${FRAMEWORK.version}
 - [Partner Network](${PAGES.partners}): ${tierNames} partnership levels, and the Referral Partner
 
 ## Neuron AI
@@ -39,7 +40,7 @@ Neuron AI is the first agentic framework of the PHP ecosystem, open source under
 
 ## Contact
 
-- [Talk to us](${CONTACT_FORM_URL}): Neuron IQ, Neuron IQ Premium, consultancy and training
+- [Talk to us](${CONTACT_FORM_URL}): support, consultancy, training and certification
 - [Book your intro call](${KICKSTART_CALL_URL}): start your team on Neuron with a ${KICKSTART.name}
 - [Become a partner](${PARTNER_FORM_URL}): join the Neuron Partner Network
 `;

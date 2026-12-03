@@ -1,0 +1,111 @@
+---
+interface Props {
+  /** The YouTube video id */
+  videoId: string;
+  /** Names the video for screen readers */
+  title: string;
+}
+
+// A YouTube video behind its thumbnail: the player (youtube-nocookie.com) loads
+// only when the visitor presses play, so the page stays light until then.
+const { videoId, title } = Astro.props;
+const thumbnailUrl = `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
+const embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`;
+---
+
+<div class="frame" data-video-embed>
+  <button class="facade" type="button" aria-label={`Play video: ${title}`}>
+    <img class="thumbnail" src={thumbnailUrl} alt="" loading="lazy" />
+    <span class="play" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="24" height="24"><path d="M7 4v16l13-8z" fill="currentColor"></path></svg>
+    </span>
+  </button>
+  <template>
+    <iframe
+      class="player"
+      src={embedUrl}
+      title={title}
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen></iframe>
+  </template>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-video-embed]').forEach((frame) => {
+    const facade = frame.querySelector('button');
+    const template = frame.querySelector('template');
+    if (!facade || !template) return;
+
+    facade.addEventListener('click', () => {
+      frame.replaceChildren(template.content.cloneNode(true));
+      frame.querySelector('iframe')?.focus();
+    });
+  });
+</script>
+
+<style lang="scss">
+  @use "../styles/variables/breakpoints" as bp;
+
+  .frame {
+    width: 100%;
+    border: var(--border-width-hairline) solid var(--border-soft);
+    background: var(--bg-weak);
+  }
+
+  .facade,
+  .player {
+    display: block;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    border: 0;
+  }
+
+  .facade {
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .thumbnail {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  // A square play button, in the site's square language
+  .play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--s-64);
+    height: var(--s-64);
+    background: #ffffff;
+    color: var(--iq-ink);
+    transform: translate(-50%, -50%);
+    transition: transform var(--duration-fast) var(--easing-standard);
+
+    @include bp.up(sm) {
+      width: var(--s-100);
+      height: var(--s-100);
+    }
+
+    svg {
+      width: var(--s-24);
+      height: var(--s-24);
+
+      @include bp.up(sm) {
+        width: var(--s-32);
+        height: var(--s-32);
+      }
+    }
+  }
+
+  .facade:hover .play {
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+</style>

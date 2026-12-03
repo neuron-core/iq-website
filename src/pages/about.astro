@@ -1,0 +1,348 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import Container from '../components/Container.astro';
+import CardGrid from '../components/CardGrid.astro';
+import Card from '../components/Card.astro';
+import Button from '../components/Button.astro';
+import Quote from '../components/Quote.astro';
+import Statement from '../components/Statement.astro';
+import CommunityStats from '../components/CommunityStats.astro';
+import VideoEmbed from '../components/VideoEmbed.astro';
+import { CONTACT_FORM_URL } from '../consts/links';
+import { FRAMEWORK } from '../consts/framework';
+import { COMPANY_POSTAL_ADDRESS, TRADEMARK_NOTICE } from '../consts/site';
+import { numberWord } from '../utils/format';
+import devtimate from '../images/trusted-by/devtimate.svg';
+import tobee from '../images/trusted-by/tobee.svg';
+import spryker from '../images/trusted-by/spryker.svg';
+import microweber from '../images/trusted-by/microweber.svg';
+import capri from '../images/trusted-by/caprit.svg';
+import mapOfAg from '../images/trusted-by/map-of-ag.svg';
+import inetis from '../images/trusted-by/inetis.svg';
+import valanticLogo from '../images/valantic-logo-white.svg';
+
+// The same companies as "Trusted by teams at" on neuron-ai.dev. White logos: they sit in a dark section.
+const trustedBy = [
+  { name: 'Devtimate', logo: devtimate },
+  { name: 'tobee', logo: tobee },
+  { name: 'Spryker', logo: spryker },
+  { name: 'Microweber', logo: microweber },
+  { name: 'Capri', logo: capri },
+  { name: 'Map of Ag', logo: mapOfAg },
+  { name: 'inetis', logo: inetis },
+];
+
+const people = [
+  {
+    name: 'Valerio Barbera',
+    role: 'Co-founder and CTO',
+    text: 'Creator of Neuron AI. PHP software engineer for more than 15 years, speaker at European PHP conferences and author of the book “Start With AI Agents In PHP”.',
+  },
+  {
+    name: 'Sebastiano Sicignano',
+    role: 'Co-founder and CEO',
+    text: 'Leads Inspector and the company strategy behind Neuron.',
+  },
+  {
+    name: 'Francesco Criscuolo',
+    role: 'Co-founder, Marketing and Sales',
+    text: 'Takes care of the relationship with the teams and partners who build with Neuron.',
+  },
+];
+
+const { milestones } = FRAMEWORK;
+---
+
+<BaseLayout
+  title="About Neuron IQ: the team that created Neuron AI"
+  description="Neuron IQ is run by the team that designed and built Neuron AI, the first agentic framework of the PHP ecosystem, and Inspector.dev."
+>
+  <PageHero
+    title="The team that created Neuron AI"
+    lead="Neuron IQ is run by the people who designed, built and maintain Neuron AI, the first agentic framework of the PHP ecosystem. We are also the team behind Inspector.dev."
+  >
+    <Button href={CONTACT_FORM_URL} size="xl">Talk to us</Button>
+  </PageHero>
+
+  <Section tone="band" layout="sidebar" title="Where we come from">
+    <div class="prose">
+      <p>
+        Inspector.dev has helped PHP teams see what happens inside their applications since 2019, with customers in more
+        than 40 countries. The three of us have worked together since 2014.
+      </p>
+      <p>
+        Neuron was born inside Inspector. We needed an agent to analyse errors and propose code fixes, and we built it in
+        PHP. The result was good enough to share, so we released it as an open source framework.
+      </p>
+    </div>
+  </Section>
+
+  <Section title="Why we built Neuron">
+    <div class="prose">
+      <p>
+        At the end of 2024 AI agents were everywhere, but almost only in Python. PHP had no software architecture for
+        agentic applications: PHP teams could switch language or watch from the sidelines.
+      </p>
+      <Quote class="why-quote">“Losing years of PHP knowledge and skills is not an option.”</Quote>
+      <p>
+        So we designed native abstractions for PHP, instead of translating tools from other languages. Today Neuron lets
+        PHP teams build agentic applications in the technology they already know.
+      </p>
+    </div>
+  </Section>
+
+  <Section id="milestones" tone="band" title={`From the first release to Neuron ${FRAMEWORK.version}`}>
+    <ol class="timeline">
+      {
+        milestones.map(({ date, text }, index) => (
+          <li class:list={['milestone', { current: index === milestones.length - 1 }]}>
+            <span class="node" aria-hidden="true" />
+            <span class="eyebrow">{date}</span>
+            <span class="milestone-text">{text}</span>
+          </li>
+        ))
+      }
+    </ol>
+    <Statement class="timeline-line">
+      From v1 to v{FRAMEWORK.version} in less than {numberWord(FRAMEWORK.yearsToCurrentVersion)} years.
+    </Statement>
+  </Section>
+
+  <Section id="community" tone="dark" title="The PHP AI community showed up">
+    <CommunityStats />
+    <div class="trusted">
+      <h3 class="eyebrow trusted-title">Trusted by teams at</h3>
+      <ul class="logos">
+        {
+          trustedBy.map(({ name, logo }) => (
+            <li>
+              <img src={logo.src} width={logo.width} height={logo.height} alt={name} loading="lazy" />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <figure class="testimonial">
+      <div class="testimonial-video">
+        <VideoEmbed videoId="QF3eR6Ju7VM" title="Andreas Moser, valantic, on the Neuron Kickstart session" />
+      </div>
+      <figcaption class="testimonial-caption">
+        <img
+          class="testimonial-logo"
+          src={valanticLogo.src}
+          width={valanticLogo.width}
+          height={valanticLogo.height}
+          alt=""
+        />
+        <span class="text-strong">Andreas Moser</span>
+        <span class="text-subtle">Senior Backend Developer at valantic</span>
+      </figcaption>
+    </figure>
+  </Section>
+
+  <Section id="people" title="The people behind Neuron IQ">
+    <CardGrid as="ul" columns={3}>
+      {
+        people.map(({ name, role, text }) => (
+          <Card as="li" accent="brand">
+            <h3 class="title-s">{name}</h3>
+            <p class="eyebrow">{role}</p>
+            <p class="text-body">{text}</p>
+          </Card>
+        ))
+      }
+    </CardGrid>
+  </Section>
+
+  <Section
+    id="why-neuron-iq"
+    tone="dark"
+    title="Why Neuron IQ"
+    lead="Neuron AI is MIT licensed and the code is yours. Neuron IQ is how we stand next to the teams that take it to production: support, consultancy and training from the people who wrote it."
+  >
+    <Statement>We are betting on your adoption: when your team ships on Neuron, we both win.</Statement>
+    <Button slot="cta" href={CONTACT_FORM_URL} size="xl">Talk to us</Button>
+  </Section>
+
+  <section class="company" aria-labelledby="company-title">
+    <Container class="company-inner">
+      <h2 class="eyebrow" id="company-title">Company</h2>
+      <address class="company-address">{COMPANY_POSTAL_ADDRESS}</address>
+      <p class="text-subtle">{TRADEMARK_NOTICE}.</p>
+    </Container>
+  </section>
+</BaseLayout>
+
+<style lang="scss">
+  @use "../styles/variables/breakpoints" as bp;
+
+  // Running text, set a step larger than body copy
+  .prose {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-24);
+    max-width: var(--measure-m);
+    color: var(--text-primary);
+    font-size: var(--paragraph-l-size);
+    line-height: var(--paragraph-l-line);
+  }
+
+  .why-quote {
+    margin-block: var(--s-24);
+  }
+
+  // Milestones: a vertical line on phones, one row from breakpoint-md, a square on the line for each release
+  .timeline {
+    display: grid;
+    border-left: var(--border-width-hairline) solid var(--text-strong);
+
+    @include bp.up(md) {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      border-top: var(--border-width-hairline) solid var(--text-strong);
+      border-left: 0;
+    }
+  }
+
+  .milestone {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-8);
+    padding: 0 0 var(--s-36) var(--s-28);
+
+    @include bp.up(md) {
+      padding: var(--s-36) var(--s-24) 0 0;
+    }
+
+    &:last-child {
+      padding-bottom: 0;
+    }
+  }
+
+  .node {
+    position: absolute;
+    top: var(--s-4);
+    left: calc(var(--s-8) * -1);
+    width: var(--s-16);
+    height: var(--s-16);
+    border: var(--border-width-strong) solid var(--text-strong);
+    background: var(--bg-weak);
+
+    @include bp.up(md) {
+      top: calc(var(--s-8) * -1);
+      left: 0;
+    }
+  }
+
+  // The current version: a filled green square
+  .current .node {
+    border-color: var(--iq-green);
+    background: var(--iq-green);
+  }
+
+  .milestone-text {
+    color: var(--text-strong);
+    font-size: var(--heading-xs-size);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--heading-xs-line);
+  }
+
+  .timeline-line {
+    margin-top: var(--s-56);
+  }
+
+  // The community: who uses Neuron, and what they say
+  .trusted {
+    display: grid;
+    gap: var(--s-24);
+    margin-top: var(--s-56);
+    align-items: center;
+
+    @include bp.up(md) {
+      grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+      column-gap: var(--s-32);
+    }
+  }
+
+  .trusted-title {
+    @include bp.up(md) {
+      grid-column: 1 / span 2;
+    }
+  }
+
+  .logos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-24) var(--s-40);
+
+    @include bp.up(md) {
+      grid-column: 3 / span 10;
+    }
+
+    img {
+      display: block;
+      width: auto;
+      height: var(--s-28);
+    }
+  }
+
+  .testimonial {
+    display: grid;
+    gap: var(--s-24);
+    margin-top: var(--s-56);
+
+    @include bp.up(sm) {
+      margin-top: var(--s-100);
+    }
+
+    @include bp.up(md) {
+      grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+      column-gap: var(--s-32);
+      align-items: end;
+    }
+  }
+
+  .testimonial-video {
+    @include bp.up(md) {
+      grid-column: 1 / span 8;
+    }
+  }
+
+  .testimonial-caption {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--s-4);
+
+    @include bp.up(md) {
+      grid-column: 9 / span 4;
+    }
+  }
+
+  .testimonial-logo {
+    width: auto;
+    height: var(--s-20);
+    margin-bottom: var(--s-12);
+  }
+
+  // Company: a slim closing block above the footer
+  .company {
+    padding-block: var(--s-40);
+    background: var(--bg-weak);
+  }
+
+  .company-inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-8);
+  }
+
+  .company-address {
+    color: var(--text-strong);
+    font-style: normal;
+    font-weight: var(--font-weight-medium);
+  }
+</style>

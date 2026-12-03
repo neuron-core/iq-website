@@ -1,9 +1,9 @@
 ---
-/** One ruled line: a short label, the name with who it is for under it, and a detail on the right */
+/** One ruled line: a short label, the name with a note under it (who or what it is for), and a detail on the right */
 export interface LedgerItem {
   label: string;
   name: string;
-  audience?: string;
+  note?: string;
   detail?: string;
 }
 
@@ -17,12 +17,12 @@ const { items } = Astro.props;
 
 <ol class="ledger">
   {
-    items.map(({ label, name, audience, detail }) => (
+    items.map(({ label, name, note, detail }) => (
       <li>
         <span class="eyebrow">{label}</span>
         <span class="main">
           <span class="name">{name}</span>
-          {audience && <span class="audience">{audience}</span>}
+          {note && <span class="note">{note}</span>}
         </span>
         {detail && <span class="detail">{detail}</span>}
       </li>
@@ -70,7 +70,7 @@ const { items } = Astro.props;
     line-height: var(--heading-xs-line);
   }
 
-  .audience {
+  .note {
     color: var(--text-subtle);
   }
 

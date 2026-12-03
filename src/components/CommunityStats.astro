@@ -1,0 +1,68 @@
+---
+import { FRAMEWORK } from '../consts/framework';
+import { compactNumber } from '../utils/format';
+
+// The Neuron AI community in numbers: a ruled grid, value above its label.
+const community = [
+  { label: 'Downloads', value: FRAMEWORK.stats.downloads },
+  { label: 'GitHub stars', value: FRAMEWORK.stats.stars },
+  { label: 'Forks', value: FRAMEWORK.stats.forks },
+  { label: 'Contributors', value: FRAMEWORK.stats.contributors },
+];
+---
+
+<dl class="stats">
+  {
+    community.map(({ label, value }) => (
+      <div class="stat">
+        <dt class="stat-label">{label}</dt>
+        <dd class="stat-value">{compactNumber(value)}+</dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style lang="scss">
+  @use "../styles/variables/breakpoints" as bp;
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: var(--border-width-hairline) solid var(--border-soft);
+    border-left: var(--border-width-hairline) solid var(--border-soft);
+
+    @include bp.up(md) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: var(--s-8);
+    padding: var(--s-24);
+    border-right: var(--border-width-hairline) solid var(--border-soft);
+    border-bottom: var(--border-width-hairline) solid var(--border-soft);
+  }
+
+  .stat-value {
+    color: var(--iq-green);
+    font-size: var(--heading-m-size);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--heading-m-line);
+
+    @include bp.up(sm) {
+      font-size: var(--heading-l-size);
+      line-height: var(--heading-l-line);
+    }
+  }
+
+  .stat-label {
+    color: var(--text-subtle);
+    font-family: var(--font-pixel);
+    font-size: var(--pixel-m-size);
+    line-height: var(--pixel-m-line);
+    text-transform: uppercase;
+  }
+</style>

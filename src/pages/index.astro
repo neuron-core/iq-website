@@ -4,187 +4,100 @@ import PageHero from '../components/PageHero.astro';
 import Section from '../components/Section.astro';
 import CardGrid from '../components/CardGrid.astro';
 import Card from '../components/Card.astro';
+import Badge from '../components/Badge.astro';
 import MoreLink from '../components/MoreLink.astro';
 import Button from '../components/Button.astro';
-import Table from '../components/Table.astro';
-import BulletList from '../components/BulletList.astro';
+import ButtonRow from '../components/ButtonRow.astro';
 import Faq from '../components/Faq.astro';
 import ContactCta from '../components/ContactCta.astro';
 import SocialLinks from '../components/SocialLinks.astro';
-import LinkedText, { type TextWithLinks } from '../components/LinkedText.astro';
 import Ledger, { type LedgerItem } from '../components/Ledger.astro';
-import { CONTACT_FORM_URL, KICKSTART_CALL_URL, NEURON_AI_LINKS, NEURON_IQ_LINKS, PAGES } from '../consts/links';
-import { CERTIFICATIONS, KICKSTART, NEURON_IQ, NEURON_IQ_PREMIUM, TRAINING } from '../consts/offer';
+import { CONTACT_FORM_URL, KICKSTART_CALL_URL, PAGES, PRODUCTS, type Product } from '../consts/links';
+import { CERTIFICATIONS, KICKSTART, TRAINING } from '../consts/offer';
 import { FAQ } from '../consts/faq';
-import { capitalize, formatList, numberWord } from '../utils/format';
+import { capitalize, numberWord } from '../utils/format';
 
-/** A card that leads to a product or a page; `product` gives a Premium card its blue */
-interface LinkCard {
-  name: string;
-  accent: 'brand' | 'ink';
-  product?: 'premium';
-  link: { label: string; href: string };
-}
-
-const solutions: (LinkCard & { question: string; answer: TextWithLinks })[] = [
+const services = [
   {
-    name: 'Neuron AI Framework',
-    accent: 'ink',
-    question: '“Can I build AI agents in PHP?”',
-    answer:
-      'Yes, with Neuron: the open source framework to build agentic applications in the language that runs much of the web, the one you and your team already know.',
-    link: { label: 'Visit neuron-ai.dev', href: NEURON_AI_LINKS.website },
+    name: 'Support',
+    question: '“A bug blocks us. Who fixes it first?”',
+    text: 'A direct channel with the team that created Neuron, priority fixes for your bugs and priority security patches on v4.',
+    link: { label: 'Discover Support', href: `${PAGES.services}#support` },
   },
   {
-    name: 'Neuron IQ',
-    accent: 'brand',
-    question: '“Who supports and trains my team?”',
-    answer: [
-      'The team that created Neuron: a direct channel, priority fixes and consulting hours, with ',
-      { text: 'IQ-Stream', href: NEURON_IQ_LINKS.stream },
-      ' to stream your agents’ answers live. Training and certification come from the same people.',
-    ],
-    link: { label: 'Explore Neuron IQ', href: '#neuron-iq' },
+    name: 'Consultancy',
+    question: '“We have an important decision to make. Who do we ask?”',
+    text: 'Specialist consulting hours with the people who designed the framework, from a single question to a full project.',
+    link: { label: 'Discover Consultancy', href: `${PAGES.services}#consultancy` },
   },
   {
-    name: 'Neuron IQ Premium',
-    accent: 'brand',
-    product: 'premium',
-    question: '“Where do I run and watch my agents in production?”',
-    answer: 'The ready-to-use platform to run, monitor and improve your agents, with the same team behind it.',
-    link: { label: 'Explore Neuron IQ Premium', href: PAGES.premium },
+    name: 'Training and certification',
+    question: '“Our team is new to agents. Where do they learn?”',
+    text: 'A guided path from the first live session to expert level, with certifications that make your skills official.',
+    link: { label: 'Discover Training', href: `${PAGES.services}#training` },
   },
 ];
 
-const questions = [
+// What happens, and how it goes with Neuron IQ
+const moments = [
   {
-    question: '“I have a problem and want to fix it faster. Who helps me?”',
-    answer: 'You need a team that knows (and builds) the framework, and responds.',
-    product: { name: 'Neuron IQ', href: '#neuron-iq' },
+    moment: 'A bug blocks your release.',
+    withIq: 'You write to the team that created Neuron, and your fix comes first.',
   },
   {
-    question: '“A new version is out. Who guides me?”',
-    answer: 'Fast, safe upgrades, with help from the people who release them.',
-    product: { name: 'Neuron IQ', href: '#neuron-iq' },
+    moment: 'A new version is released.',
+    withIq: 'The people who release it help you move, step by step.',
   },
   {
-    question: '“What did the agent do? What does it cost?”',
-    answer: 'Continuity under control: one place to see, control and measure.',
-    product: { name: 'Neuron IQ Premium', href: PAGES.premium, premium: true },
+    moment: 'An important architecture decision.',
+    withIq: 'You check it with the architects of the framework before you build.',
   },
-];
-
-const comparison = {
-  corner: 'What happens',
-  columns: [
-    { label: 'With Neuron Framework' },
-    { label: 'With Neuron IQ', highlight: true },
-    { label: 'What you gain', gain: true },
-  ],
-  rows: [
-    {
-      label: 'A bug blocks you',
-      cells: [
-        'You report the problem publicly, or fix it yourself. You don’t know when it will be reviewed.',
-        'A private channel with the team that created Neuron. Your bug gets priority.',
-        'You don’t wait in line',
-      ],
-    },
-    {
-      label: 'A new version is released',
-      cells: [
-        'Your team evaluates and adapts everything alone, whenever it finds the time.',
-        'You get help evaluating and moving to the new version, when you decide.',
-        'Stay up to date with the latest features'
-      ],
-    },
-    {
-      label: 'An important architecture decision',
-      cells: [
-        'You decide alone. If it was wrong, you find out in production.',
-        'You talk it through with the people who know Neuron best, and you can request custom extensions at reserved conditions.',
-        'You avoid rewriting later',
-      ],
-    },
-    {
-      label: 'The agent takes a while to answer',
-      cells: [
-        'The user stares at a spinner. If it takes too long, the request fails.',
-        [
-          'With ',
-          { text: 'IQ-Stream', href: NEURON_IQ_LINKS.stream },
-          ', the answer reaches the browser as it is written, and the user can reconnect without losing it.',
-        ],
-        'Richer features, users not blocked',
-      ],
-    },
-  ],
-};
-
-const included = [
-  'A direct, dedicated channel with the team that created Neuron',
-  'Priority fixes for your bugs',
-  `${NEURON_IQ.consultingHours} hours of specialist consulting from the creators of Neuron`,
-  [
-    { text: 'IQ-Stream', href: NEURON_IQ_LINKS.stream },
-    ', a hyper-efficient relay to stream LLM tokens from application backends to browsers in real-time.',
-  ],
-  'Custom extensions development at reserved conditions',
+  {
+    moment: 'A new developer joins the team.',
+    withIq: 'They learn Neuron from the people who built it, not by trial and error.',
+  },
 ];
 
 // The whole path, from the first live session to the certifications
 const learning: LedgerItem[] = [
   { label: 'Start', ...KICKSTART },
   ...TRAINING.map((level, index) => ({ label: `Level ${index + 1}`, ...level })),
-  ...CERTIFICATIONS.map((level) => ({ label: 'Certification', ...level })),
+  ...CERTIFICATIONS.map(({ name }) => ({ label: 'Certification', name })),
 ];
 
-const pages: (LinkCard & { text: string })[] = [
+const products: (Product & { text: string })[] = [
   {
-    name: 'Neuron IQ Premium',
-    accent: 'brand',
-    product: 'premium',
-    text: `The ready-to-use platform to run, monitor and improve your agents. Annual subscription, as ${formatList(NEURON_IQ_PREMIUM.deployments, 'or')}.`,
-    link: { label: 'Explore Neuron IQ Premium', href: PAGES.premium },
+    ...PRODUCTS.stream,
+    text: 'Streams your agent’s answer to the browser as it is written. If the connection drops, the user picks up exactly where they left off: no gaps, no repeats.',
   },
   {
-    name: 'Solutions',
-    accent: 'ink',
-    text: 'Consultancy and support, Fly with Neuron support packages, training and certification, and the plans compared side by side.',
-    link: { label: 'Explore the solutions', href: PAGES.solutions },
-  },
-  {
-    name: 'Neuron Partner Network',
-    accent: 'ink',
-    text: 'Advise and consult on the strategic use and implementation of Neuron AI to accelerate business outcomes at scale.',
-    link: { label: 'Explore the Partner Network', href: PAGES.partners },
+    ...PRODUCTS.platform,
+    text: 'One console to run, monitor and improve your agents in production.',
   },
 ];
 ---
 
 <BaseLayout
-  title="Neuron IQ: support, consultancy, training and tools for Neuron AI"
-  description="Support, consultancy, training and certifications from the team that created Neuron AI, plus the tools to take your agents to production."
+  title="Neuron IQ: support, consultancy and training for Neuron AI, from the team that created it"
+  description="Support, consultancy and training for teams building agentic applications in PHP with Neuron AI, from the team that created the framework."
 >
   <PageHero
     title="Build with Neuron. Go to production with the team that created it."
-    lead="Neuron IQ offers consultancy, training and certifications for the Neuron AI framework, from the team that created it."
+    lead="Neuron IQ is support, consultancy and training from the team behind Neuron AI, the first agentic framework of the PHP ecosystem."
   >
     <Button href={CONTACT_FORM_URL} size="xl">Talk to us</Button>
-    <Button href={`${PAGES.solutions}#compare`} variant="outline" size="xl">Compare the plans</Button>
+    <Button href={KICKSTART_CALL_URL} variant="outline" size="xl">Book your intro call</Button>
     <SocialLinks slot="below-buttons" />
   </PageHero>
 
-  <Section tone="band" title={`${capitalize(numberWord(solutions.length))} solutions to build the best Agentic Applications in PHP`}>
+  <Section id="services" tone="band" title={`${capitalize(numberWord(services.length))} ways we work with your team`}>
     <CardGrid as="ul" columns={3}>
       {
-        solutions.map(({ name, accent, product, question, answer, link }) => (
-          <Card as="li" accent={accent} product={product}>
+        services.map(({ name, question, text, link }) => (
+          <Card as="li" accent="brand">
             <h3 class="title-s">{name}</h3>
             <p class="question">{question}</p>
-            <p class="text-subtle">
-              <LinkedText text={answer} />
-            </p>
+            <p class="text-subtle">{text}</p>
             <MoreLink href={link.href} class="card-link">
               {link.label}
             </MoreLink>
@@ -192,92 +105,71 @@ const pages: (LinkCard & { text: string })[] = [
         ))
       }
     </CardGrid>
-    <p class="closing-line">
-      From the creators of Neuron, everything you need to work with the first agentic framework of the PHP ecosystem.
-    </p>
   </Section>
 
-  <Section
-    tone="dark"
-    title="Building the agent is just the start. The real questions come later."
-    lead="When an agent works for your customers, every interruption matters. The open source framework gives you the engine, but someone has to answer these questions."
-  >
-    <ul class="qa-list">
-      {
-        questions.map(({ question, answer, product }) => (
-          <li class="qa-row">
-            <p class="qa-question">{question}</p>
-            <p class="text-subtle qa-answer">{answer}</p>
-            <p class="qa-product" data-product={product.premium ? 'premium' : undefined}>
-              <a href={product.href}>{product.name}</a>
-            </p>
-          </li>
-        ))
-      }
-    </ul>
+  <Section tone="dark" title="Building the agent is just the start. The real questions come later.">
+    <div class="moments">
+      <div class="moments-head" aria-hidden="true">
+        <span class="eyebrow moment-col">What happens</span>
+        <span class="eyebrow answer-col">With Neuron IQ</span>
+      </div>
+      <dl>
+        {
+          moments.map(({ moment, withIq }) => (
+            <div class="moment-row">
+              <dt class="moment-col moment">{moment}</dt>
+              <dd class="answer-col text-subtle">{withIq}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
     <Button slot="cta" href={CONTACT_FORM_URL} size="xl">Talk to us</Button>
   </Section>
 
   <Section
-    id="neuron-iq"
-    tone="band"
-    title="From Neuron Framework to Neuron IQ"
-    lead="A framework you can plan on, with direct access to the team that created it and the tools to go to production."
-  >
-    <Table {...comparison} />
-    <div class="included">
-      <div class="included-main">
-        <h3 class="title-m">What is included</h3>
-        <BulletList items={included} ruled />
-      </div>
-      <Card accent="brand" gap="l" class="included-aside">
-        <p class="text-body">
-          <strong class="text-strong">Fly with Neuron:</strong> specialist and advanced consulting packages from the people
-          who created Neuron, for any need.
-        </p>
-        <Button href={CONTACT_FORM_URL} size="xl">Talk to us</Button>
-      </Card>
-    </div>
-  </Section>
-
-  <Section
     id="training"
-    tone="dark"
     title="Learn Neuron from the people who built it"
-    lead="Start with a live session for your developers, then grow your team’s skills with training and certifications from the team that created Neuron."
+    lead="Agents are new ground for most PHP teams. Learn them from the people who built the framework, not by trial and error in production."
   >
     <Ledger items={learning} />
     <Button slot="cta" href={KICKSTART_CALL_URL} size="xl">Book your intro call</Button>
-    <Button slot="cta" href={`${PAGES.solutions}#training`} variant="outline" size="xl">Training and certification</Button>
+    <Button slot="cta" href={`${PAGES.services}#training`} variant="outline" size="xl">Training and certification</Button>
   </Section>
 
-  <Section title="Explore in detail">
-    <CardGrid as="ul" columns={3}>
+  <Section
+    id="who-we-are"
+    tone="band"
+    layout="split"
+    title="The team that created Neuron AI"
+    lead="We designed and built Neuron AI, and we are the team behind Inspector.dev. Valerio, Sebastiano and Francesco have worked together since 2014."
+  >
+    <ButtonRow class="about-cta">
+      <Button href={PAGES.about} variant="outline" size="xl">About us</Button>
+    </ButtonRow>
+  </Section>
+
+  <Section id="products" title="Our products" lead="Two standalone products, each with its own site.">
+    <CardGrid columns={2}>
       {
-        pages.map(({ name, accent, product, text, link }) => (
-          <Card as="li" accent={accent} product={product} gap="l">
-            <h3 class="title-s">{name}</h3>
+        products.map(({ name, badge, text, href, linkLabel }) => (
+          <Card as="article" accent="ink" gap="l">
+            <div class="title-row">
+              <h3 class="title-s">{name}</h3>
+              {badge && <Badge>{badge}</Badge>}
+            </div>
             <p class="text-body">{text}</p>
-            <MoreLink href={link.href} class="card-link">
-              {link.label}
-            </MoreLink>
+            {/* A link to the contact form is a "Talk to us": the green call to action */}
+            <Button href={href} variant={href === CONTACT_FORM_URL ? 'cta' : 'outline'} class="card-link">
+              {linkLabel}
+            </Button>
           </Card>
         ))
       }
     </CardGrid>
   </Section>
 
-  <Faq
-    items={[
-      FAQ.free,
-      FAQ.whyPay,
-      FAQ.securityPatches,
-      FAQ.versions,
-      FAQ.data,
-      FAQ.compliance,
-      FAQ.availability,
-    ]}
-  >
+  <Faq items={FAQ}>
     <Button href={CONTACT_FORM_URL} size="xl">Talk to us</Button>
   </Faq>
 
@@ -300,21 +192,30 @@ const pages: (LinkCard & { text: string })[] = [
     line-height: var(--paragraph-l-line);
   }
 
-  .closing-line {
-    margin-top: var(--s-40);
-    padding-top: var(--s-24);
-    border-top: var(--border-width-hairline) solid var(--border-soft);
-    color: var(--text-primary);
-    font-size: var(--paragraph-l-size);
-    line-height: var(--paragraph-l-line);
+  .title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-8) var(--s-12);
   }
 
-  // The turning point: one question per row
-  .qa-list {
+  // The real questions: what happens on the left, how it goes with Neuron IQ on the right
+  .moments-head {
+    display: none;
+
+    @include bp.up(md) {
+      display: grid;
+      grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+      column-gap: var(--s-32);
+      padding-bottom: var(--s-16);
+    }
+  }
+
+  .moments dl {
     border-top: var(--border-width-hairline) solid var(--border-soft);
   }
 
-  .qa-row {
+  .moment-row {
     display: grid;
     gap: var(--s-12);
     padding-block: var(--s-24);
@@ -328,74 +229,39 @@ const pages: (LinkCard & { text: string })[] = [
     }
   }
 
-  .qa-question {
+  .moment-col {
+    @include bp.up(md) {
+      grid-column: span 6;
+    }
+  }
+
+  .answer-col {
+    @include bp.up(md) {
+      grid-column: span 6;
+    }
+  }
+
+  .moment {
     color: var(--text-strong);
     font-size: var(--heading-xs-size);
     font-weight: var(--font-weight-medium);
     line-height: var(--heading-xs-line);
 
     @include bp.up(md) {
-      grid-column: span 5;
       font-size: var(--heading-s-size);
       line-height: var(--heading-s-line);
     }
   }
 
-  .qa-answer {
-    @include bp.up(md) {
-      grid-column: span 4;
-    }
+  .moment-row dd {
+    font-size: var(--paragraph-l-size);
+    line-height: var(--paragraph-l-line);
   }
 
-  .qa-product {
+  // Who we are: the button closes the split, at the bottom of its column
+  .about-cta {
     @include bp.up(md) {
-      grid-column: span 3;
-      text-align: right;
-    }
-
-    a {
-      color: var(--text-brand);
-      font-weight: var(--font-weight-medium);
-      text-decoration: none;
-
-      &:hover {
-        text-decoration: underline;
-      }
-    }
-  }
-
-  // What Neuron IQ includes, beside the Fly with Neuron offer
-  .included {
-    display: grid;
-    gap: var(--s-40);
-    margin-top: var(--s-56);
-
-    @include bp.up(sm) {
-      margin-top: var(--s-100);
-    }
-
-    @include bp.up(md) {
-      grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
-      column-gap: var(--s-32);
-    }
-  }
-
-  .included-main {
-    display: flex;
-    flex-direction: column;
-    gap: var(--s-24);
-
-    @include bp.up(md) {
-      grid-column: 1 / span 7;
-    }
-  }
-
-  .included-aside {
-    align-items: flex-start;
-
-    @include bp.up(md) {
-      grid-column: 9 / span 4;
-      align-self: start;
+      justify-content: flex-end;
     }
   }
 </style>

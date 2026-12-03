@@ -8,6 +8,9 @@ import Card from '../components/Card.astro';
 import BulletList from '../components/BulletList.astro';
 import Button from '../components/Button.astro';
 import ButtonRow from '../components/ButtonRow.astro';
+import Quote from '../components/Quote.astro';
+import Statement from '../components/Statement.astro';
+import CommunityStats from '../components/CommunityStats.astro';
 import { NEURON_AI_LINKS, PARTNER_FORM_URL } from '../consts/links';
 import { FRAMEWORK } from '../consts/framework';
 import { PARTNER_TIERS } from '../consts/partners';
@@ -36,19 +39,12 @@ const facts = [
   },
 ];
 
-const community = [
-  { label: 'Downloads', value: FRAMEWORK.stats.downloads },
-  { label: 'GitHub stars', value: FRAMEWORK.stats.stars },
-  { label: 'Forks', value: FRAMEWORK.stats.forks },
-  { label: 'Contributors', value: FRAMEWORK.stats.contributors },
-];
-
 // "one", or "one or two" when the levels ask for different counts
 const peopleCount = (counts: number[]) =>
   formatList([...new Set(counts)].sort((a, b) => a - b).map(numberWord), 'or');
 
 const tierNames = PARTNER_TIERS.map((tier) => tier.name);
-const preferentialConditions = 'Preferential conditions on Fly with Neuron (support), certifications and products';
+const preferentialConditions = 'Preferential conditions on support, consultancy, training and certification';
 
 const steps = [
   'Every level is listed on the Partner Directory.',
@@ -72,7 +68,7 @@ const reasons = ['Bring value to your existing customers', 'Acquire new customer
     title="The PHP opportunity and Neuron IQ opportunity"
     lead="PHP developers who want to build agentic apps had no real choice: leave PHP, or sit it out. Partnering with Neuron IQ brings you value, expertise, and opportunities."
   >
-    <blockquote class="quote"><p>“Losing years of PHP knowledge and skills is not an option.”</p></blockquote>
+    <Quote>“Losing years of PHP knowledge and skills is not an option.”</Quote>
     <Subsection title="Before Neuron, building an AI agent meant leaving PHP">
       <CardGrid columns={2}>
         <Card as="article">
@@ -97,7 +93,7 @@ const reasons = ['Bring value to your existing customers', 'Acquire new customer
           />
         </Card>
       </CardGrid>
-      <p class="statement">The easy, fast way into a future that is already in your hands.</p>
+      <Statement class="statement">The easy, fast way into a future that is already in your hands.</Statement>
     </Subsection>
   </Section>
 
@@ -122,16 +118,7 @@ const reasons = ['Bring value to your existing customers', 'Acquire new customer
       }
     </div>
     <Subsection title="The PHP AI community showed up">
-      <dl class="stats">
-        {
-          community.map(({ label, value }) => (
-            <div class="stat">
-              <dt class="stat-label">{label}</dt>
-              <dd class="stat-value">{compactNumber(value)}+</dd>
-            </div>
-          ))
-        }
-      </dl>
+      <CommunityStats />
     </Subsection>
   </Section>
 
@@ -205,33 +192,8 @@ const reasons = ['Bring value to your existing customers', 'Acquire new customer
   @use "../styles/variables/breakpoints" as bp;
 
   // The PHP opportunity
-  .quote {
-    max-width: var(--measure-m);
-    padding-top: var(--s-24);
-    border-top: var(--border-width-strong) solid var(--iq-green);
-    color: var(--text-strong);
-    font-size: var(--heading-s-size);
-    font-weight: var(--font-weight-medium);
-    line-height: var(--heading-s-line);
-
-    @include bp.up(sm) {
-      font-size: var(--heading-m-size);
-      line-height: var(--heading-m-line);
-    }
-  }
-
   .statement {
-    max-width: var(--measure-m);
     margin-top: var(--s-56);
-    color: var(--text-strong);
-    font-size: var(--heading-s-size);
-    font-weight: var(--font-weight-medium);
-    line-height: var(--heading-s-line);
-
-    @include bp.up(sm) {
-      font-size: var(--heading-m-size);
-      line-height: var(--heading-m-line);
-    }
   }
 
   // Neuron AI: what it is, what it does, where it helps
@@ -258,48 +220,6 @@ const reasons = ['Bring value to your existing customers', 'Acquire new customer
     font-size: var(--body-l-size);
     font-weight: var(--font-weight-medium);
     line-height: var(--body-l-line);
-  }
-
-  // The community in numbers: a ruled grid, value above its label
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    border-top: var(--border-width-hairline) solid var(--border-soft);
-    border-left: var(--border-width-hairline) solid var(--border-soft);
-
-    @include bp.up(md) {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-  }
-
-  .stat {
-    display: flex;
-    flex-direction: column-reverse;
-    justify-content: flex-end;
-    gap: var(--s-8);
-    padding: var(--s-24);
-    border-right: var(--border-width-hairline) solid var(--border-soft);
-    border-bottom: var(--border-width-hairline) solid var(--border-soft);
-  }
-
-  .stat-value {
-    color: var(--iq-green);
-    font-size: var(--heading-m-size);
-    font-weight: var(--font-weight-medium);
-    line-height: var(--heading-m-line);
-
-    @include bp.up(sm) {
-      font-size: var(--heading-l-size);
-      line-height: var(--heading-l-line);
-    }
-  }
-
-  .stat-label {
-    color: var(--text-subtle);
-    font-family: var(--font-pixel);
-    font-size: var(--pixel-m-size);
-    line-height: var(--pixel-m-line);
-    text-transform: uppercase;
   }
 
   // Partnership levels

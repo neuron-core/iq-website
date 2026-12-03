@@ -21,11 +21,8 @@
   --measure-m: 64ch;
   --measure-l: 80ch;
 
-  --table-label-width: 40%;           /* first column of comparison tables */
   --pixel-mark-size: 36rem;           /* the square ornament in hero and contact */
-  --pixel-scale: 0.84;                /* a pixel drawn inside its cell, leaving a gap */
-  --pixel-scale-s: 0.5;               /* small pixels: the black box row */
-  --scene-max-width: 48rem;           /* the control tower scene on phones */
+  --scene-max-width: 48rem;           /* a hero's visual on phones */
 
   /* Breakpoints, generated from the Sass map in _breakpoints.scss */
   @each $name, $value in bp.$breakpoints {

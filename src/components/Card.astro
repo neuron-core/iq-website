@@ -1,24 +1,19 @@
 ---
 interface Props {
   as?: 'div' | 'li' | 'article';
-  /** A strong rule on top: the product color (green, blue for Premium), or ink */
+  /** A strong rule on top: Neuron IQ green, or ink */
   accent?: 'brand' | 'ink';
-  /** A pale ground in the product color instead of the border */
+  /** A pale green ground instead of the border */
   brand?: boolean;
-  /** A Neuron IQ Premium card: its accents turn Premium blue */
-  product?: 'premium';
   /** The space between the card's parts */
   gap?: 'm' | 'l';
   class?: string;
 }
 
-const { as: Tag = 'div', accent, brand = false, product, gap = 'm', class: className } = Astro.props;
+const { as: Tag = 'div', accent, brand = false, gap = 'm', class: className } = Astro.props;
 ---
 
-<Tag
-  class:list={['card', accent && `accent-${accent}`, { brand, 'gap-l': gap === 'l' }, className]}
-  data-product={product}
->
+<Tag class:list={['card', accent && `accent-${accent}`, { brand, 'gap-l': gap === 'l' }, className]}>
   <slot />
 </Tag>
 

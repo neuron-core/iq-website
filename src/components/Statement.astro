@@ -1,0 +1,28 @@
+---
+interface Props {
+  class?: string;
+}
+
+// A closing line set large, e.g. the line that sums up a section. The caller sets its margins.
+const { class: className } = Astro.props;
+---
+
+<p class:list={['statement', className]}><slot /></p>
+
+<style lang="scss">
+  @use "../styles/variables/breakpoints" as bp;
+
+  .statement {
+    max-width: var(--measure-m);
+    color: var(--text-strong);
+    font-size: var(--heading-s-size);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--heading-s-line);
+    text-wrap: balance;
+
+    @include bp.up(sm) {
+      font-size: var(--heading-m-size);
+      line-height: var(--heading-m-line);
+    }
+  }
+</style>

@@ -2,14 +2,16 @@
 import Container from './Container.astro';
 import Logo from './Logo.astro';
 import SocialLinks from './SocialLinks.astro';
-import { MAIN_NAV, NEURON_AI_LINKS, PRIVACY_POLICY_URL } from '../consts/links';
+import Badge from './Badge.astro';
+import { FOOTER_NAV, NEURON_AI_LINKS, PRIVACY_POLICY_URL, type NavLink } from '../consts/links';
 import { COMPANY_ADDRESS, TRADEMARK_NOTICE } from '../consts/site';
 import { ariaCurrent, linkTarget } from '../utils/links';
 
 const { pathname } = Astro.url;
 
-const columns = [
-  { id: 'footer-iq', heading: 'Neuron IQ', links: MAIN_NAV },
+const columns: { id: string; heading: string; links: NavLink[] }[] = [
+  { id: 'footer-iq', heading: 'Neuron IQ', links: FOOTER_NAV.neuronIq },
+  { id: 'footer-products', heading: 'Products', links: FOOTER_NAV.products },
   {
     id: 'footer-ai',
     heading: 'Neuron AI Community',
@@ -40,10 +42,11 @@ const columns = [
                 {heading}
               </h2>
               <ul class="list">
-                {links.map(({ label, href }) => (
+                {links.map(({ label, href, badge }) => (
                   <li>
                     <a class="link" href={href} aria-current={ariaCurrent(href, pathname)} {...linkTarget(href)}>
                       {label}
+                      {badge && <Badge>{badge}</Badge>}
                     </a>
                   </li>
                 ))}
@@ -100,13 +103,15 @@ const columns = [
     color: var(--text-subtle);
   }
 
+  // Two columns on phones, the third wraps below; one row from breakpoint-md
   .columns {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--s-40);
 
     @include bp.up(md) {
-      column-gap: var(--s-100);
+      grid-template-columns: repeat(3, auto);
+      column-gap: var(--s-64);
     }
   }
 
@@ -127,7 +132,9 @@ const columns = [
 
   .link {
     display: inline-flex;
+    flex-wrap: wrap;
     align-items: center;
+    gap: var(--s-4) var(--s-8);
     min-height: var(--touch-target-min);
     color: var(--text-subtle);
     text-decoration: none;
